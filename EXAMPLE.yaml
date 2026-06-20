@@ -1,0 +1,30 @@
+# REQUIRED
+urls:
+  # URL to scrape
+  - https://github.com/guilhermeavarella
+  - https://example.com/
+
+fields:
+  # name: column name in CSV
+  # selector: CSS selector to locate the element(s)
+  # type: extraction type (text, phone, email, href, src)
+  # multiple: collect all matches? (default: false)
+
+  - name: username
+    selector: span.p-nickname
+    type: text
+
+  - name: popular repos
+    selector: span.repo
+    type: text
+    multiple: true
+
+  - name: profile picture
+    selector: img.avatar
+    type: src
+
+# OPTIONAL
+workers: 8
+delay: 0.5
+timeout: 10
+output_file: EXAMPLE.csv
